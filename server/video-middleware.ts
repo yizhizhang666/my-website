@@ -65,7 +65,7 @@ export function createVideoMiddleware(projectRoot: string, dependencies: Depende
       }
       const config = await (dependencies.readConfig ?? readVideoConfig)(projectRoot)
       if (!config.apiKey.trim() || /^(your_|请|填入|sk-jp-xxx)/i.test(config.apiKey.trim())) {
-        throw new VideoApiError('请先打开项目中的「去水印密钥.local.txt」，填写 API 密钥并保存后再试。', 'MISSING_API_KEY', 503)
+        throw new VideoApiError('请在服务端设置 XJJUHE_VIDEO_API_KEY；本地运行时也可在「去水印密钥.local.txt」中填写密钥。', 'MISSING_API_KEY', 503)
       }
       const client = req.socket.remoteAddress ?? 'local'
       const requestId = `${client}:${body.url}`

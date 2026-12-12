@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: miemieyang-video
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build:server
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: XJJUHE_VIDEO_API_KEY
+        sync: false
+      - key: XJJUHE_VIDEO_BASE_URL
+        value: https://xjjuhe.site/v1

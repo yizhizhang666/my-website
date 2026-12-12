@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "npm run typecheck && vite build",
+    "build:server": "npm run build && vite build --ssr server/start.ts --outDir dist-server --target node22",
+    "start": "node dist-server/start.js",
     "build:pages": "npm run typecheck && vite build --mode pages --base=/my-website/",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.tools.json",
@@ -13,6 +15,9 @@
     "images:generate": "node --env-file-if-exists=.env.local --import tsx scripts/generate-ui-assets.ts",
     "ui:generate": "npm run images:generate -- --apply",
     "check:client": "node --env-file-if-exists=.env.local --import tsx scripts/check-client-bundle.ts"
+  },
+  "engines": {
+    "node": ">=22.18.0 <25"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -8,6 +8,8 @@
 
 ## 本地运行
 
+需要给同事在线使用真实解析功能时，按 [Render 部署说明](./Render部署说明.md) 部署完整服务。正式构建运行 `npm run build:server`，启动命令为 `npm start`；服务自动使用平台的 `PORT`。GitHub Pages 继续只提供静态演示。
+
 建议使用 Node.js 22.18 或更新版本（当前验证版本为 Node.js 24）。在项目目录运行：
 
 ```powershell

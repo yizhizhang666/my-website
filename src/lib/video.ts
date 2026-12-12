@@ -109,7 +109,7 @@ export async function extractVideo(input: string, signal?: AbortSignal): Promise
       body: JSON.stringify({ url: sourceUrl }), signal: controller.signal,
     })
     let payload
-    try { payload = await response.json() } catch { throw new Error('解析服务没有返回有效结果，请确认本地服务已启动。') }
+    try { payload = await response.json() } catch { throw new Error('解析服务没有返回有效结果，请确认网站解析服务已启动。') }
     if (!response.ok || payload?.success !== true) {
       throw new Error(typeof payload?.error?.message === 'string' ? payload.error.message : '解析服务暂时不可用，请稍后重试。')
     }
@@ -126,7 +126,7 @@ export async function extractVideo(input: string, signal?: AbortSignal): Promise
   } catch (error) {
     if (timedOut) throw new Error('视频解析超时，请稍后手动重试。')
     if (signal?.aborted) throw new DOMException('已取消本次解析。', 'AbortError')
-    if (error instanceof TypeError) throw new Error('无法连接解析服务，请检查本地服务是否仍在运行。')
+    if (error instanceof TypeError) throw new Error('无法连接解析服务，请检查网络或稍后重试。')
     throw error
   } finally {
     clearTimeout(timeout)
