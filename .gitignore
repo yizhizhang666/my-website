@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+.DS_Store
+*.local
+*.local.txt
+test-results/
+artifacts/
+*.log
+.env
+.env.*
+!.env.example
